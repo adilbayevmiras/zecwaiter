@@ -35,7 +35,7 @@ A student café wants to accept Zcash, but:
 
 ## How Zcash is used (and why)
 
-- **Shielded payments (Orchard/Sapling via Unified Address):** customers don't reveal their balance or history to the café or to other students. The only thing the café learns is *amount + order number*.
+- **Shielded payments (to a Unified Address; the demo payment went through the shielded Ironwood pool):** customers don't reveal their balance or history to the café or to other students. The only thing the café learns is *amount + order number*.
 - **Memos (ZIP-302) as the order reference:** the memo is encrypted on-chain and visible only to the café's viewing key. This replaces "address per customer" while keeping one receiving address.
 - **ZIP-321 payment requests:** one QR or link carries address, amount and memo, so there's no manual typing and no wrong amounts.
 - **Viewing keys (ZIP-310 / ZIP-316 UFVK):** the server can *see* payments but cannot *spend* them.
@@ -120,6 +120,13 @@ npm test     # ZIP-321 encoding, memo decoding, cart re-pricing, KZT→zats, pay
 4. Within 1–2 blocks the customer page shows **Paid ✅**, and the order shows up on `/kitchen` with its tx link.
 
 Expected result: the order status moves `awaiting_payment → seen_unconfirmed → paid`, and the kitchen counters update.
+
+### Verified on testnet
+
+End-to-end run on Zcash testnet (Dec 19, 2026): order `#H9E4X3` (latte + croissant, 1 900 ₸ = 0.006117 TAZ at 310 644 ₸/ZEC)
+was paid from the test customer wallet with the ZIP-321 URI. The watch-only server detected it from the encrypted memo
+`ZecWaiter #H9E4X3`: tx `cb94a99cf07cfaebd70194e0b87e954a0436544b0a995bebb83df54de1b7cbc0`, mined at height 4 762 850.
+The order flipped to **paid** on the customer page and the kitchen screen. Each AI reply cost ≈ $0.002 in Overpay credits.
 
 ## Limitations, known issues, assumptions
 
