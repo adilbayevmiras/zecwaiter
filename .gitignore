@@ -1,0 +1,6 @@
+node_modules/
+.env
+wallets/
+data/
+*.age
+.DS_Store

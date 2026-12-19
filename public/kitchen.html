@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ZecWaiter — Кухня</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <div class="logo">Z</div>
+      <div>
+        <h1>Кухня · ZecWaiter</h1>
+        <p class="sub">Оплаченные заказы появляются сами — сервер видит платежи по ключу просмотра</p>
+      </div>
+    </div>
+    <div class="badges"><span class="badge" id="sync">sync: —</span></div>
+  </header>
+  <main class="kitchen">
+    <div class="stats">
+      <div class="card stat"><div class="muted">Оплачено заказов</div><div class="v" id="sPaid">0</div></div>
+      <div class="card stat"><div class="muted">Выручка, ZEC</div><div class="v" id="sZec">0</div></div>
+      <div class="card stat"><div class="muted">Выручка ≈ USD</div><div class="v" id="sUsd">—</div></div>
+      <div class="card stat"><div class="muted">Расход на ИИ (Overpay)</div><div class="v" id="sAi">—</div></div>
+    </div>
+    <div class="card">
+      <table class="ktable">
+        <thead><tr><th>Заказ</th><th>Состав</th><th>Сумма</th><th>Статус</th><th>Транзакция</th></tr></thead>
+        <tbody id="rows"><tr><td colspan="5" class="muted">Заказов пока нет</td></tr></tbody>
+      </table>
+    </div>
+  </main>
+  <script src="/kitchen.js" type="module"></script>
+</body>
+</html>

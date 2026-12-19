@@ -1,0 +1,19 @@
+{
+  "name": "zecwaiter",
+  "version": "1.0.0",
+  "description": "AI waiter for a campus café: order in chat, prices in tenge, pay in shielded Zcash (ZIP-321), payment detected with a viewing key.",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test test/*.test.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "@overpay/sdk": "^0.0.2",
+    "qrcode": "^1.5.4"
+  }
+}

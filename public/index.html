@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ZecWaiter — AITU Coffee Point</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <div class="logo">Z</div>
+      <div>
+        <h1>ZecWaiter</h1>
+        <p class="sub"><span id="cafe">AITU Coffee Point</span> · ИИ-официант · оплата в shielded ZEC</p>
+      </div>
+    </div>
+    <div class="badges">
+      <span class="badge" id="netBadge">testnet</span>
+      <a class="badge link" href="/kitchen" target="_blank">Кухня →</a>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="chat card">
+      <div id="messages" class="messages" aria-live="polite"></div>
+      <div class="chips" id="chips">
+        <button data-say="Что посоветуешь к кофе?">Что посоветуешь?</button>
+        <button data-say="Латте и круассан, пожалуйста">Латте + круассан</button>
+        <button data-say="Маған шай және бауырсақ керек">Шай мен бауырсақ</button>
+        <button data-say="That's all, I want to pay">Хочу оплатить</button>
+      </div>
+      <form id="form" class="composer">
+        <input id="input" autocomplete="off" maxlength="500" placeholder="Напишите заказ… (рус / қаз / eng)" />
+        <button id="sendBtn" type="submit">Отправить</button>
+      </form>
+    </section>
+
+    <aside class="side">
+      <section class="card cart">
+        <h2>Ваш заказ</h2>
+        <ul id="cartList" class="cart-list"><li class="muted">Пока пусто — просто напишите официанту.</li></ul>
+        <div class="total"><span>Итого</span><strong id="total">0 ₸</strong></div>
+        <button id="payBtn" class="pay" disabled>Оплатить в ZEC</button>
+        <p class="hint">Цены в тенге, при оплате пересчитываются в ZEC по текущему курсу.</p>
+      </section>
+
+      <section class="card checkout hidden" id="checkout">
+        <h2>Оплата заказа <span id="orderId"></span></h2>
+        <img id="qr" alt="QR-код ZIP-321 для оплаты" />
+        <div class="amount"><strong id="amountZec"></strong> ZEC <span class="muted" id="amountKzt"></span></div>
+        <div class="actions">
+          <a id="walletLink" class="btn">Открыть в кошельке</a>
+          <button id="copyUri" class="btn ghost">Скопировать ссылку</button>
+        </div>
+        <ol class="steps" id="steps">
+          <li data-s="awaiting_payment">Ждём платёж</li>
+          <li data-s="seen_unconfirmed">Платёж найден в сети</li>
+          <li data-s="paid">Подтверждён в блоке — готовим!</li>
+        </ol>
+        <p class="status" id="status">Отсканируйте QR кошельком Zcash. Номер заказа уже в memo — его увидит только кафе.</p>
+        <p class="tx muted" id="txInfo"></p>
+      </section>
+    </aside>
+  </main>
+
+  <footer class="foot">
+    Shielded-платёж: кафе видит только сумму и номер заказа в memo. Сервер хранит лишь ключ просмотра — потратить деньги он не может.
+  </footer>
+  <script src="/app.js" type="module"></script>
+</body>
+</html>
