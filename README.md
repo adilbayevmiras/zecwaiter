@@ -113,7 +113,8 @@ npm test     # ZIP-321 encoding, memo decoding, cart re-pricing, KZT→zats, pay
 2. `npm start`, open http://localhost:3000, order something, and say you want to pay.
 3. Click **Copy link** under the QR and pay it from the customer wallet:
    ```bash
-   ./scripts/customer-pay.sh 'zcash:utest1...?amount=...&memo=...'
+   ./scripts/customer-pay.sh                       # pays the newest unpaid order
+   ./scripts/customer-pay.sh 'zcash:utest1...?...'  # or an explicit ZIP-321 URI
    ```
    (Any testnet wallet that supports ZIP-321 can scan the QR instead.)
 4. Within 1–2 blocks the customer page shows **Paid ✅**, and the order shows up on `/kitchen` with its tx link.
