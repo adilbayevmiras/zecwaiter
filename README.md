@@ -151,5 +151,5 @@ Every waiter reply is a paid Overpay order (`listing 7d695e95-…`, model `opena
 ## Links
 
 - Repository: https://github.com/adilbayevmiras/zecwaiter
-- Submitted commit: *(filled in at submission)*
-- Demo video: *(Telegram link, filled in at submission)*
+- Demo video (Telegram, Submission topic): https://t.me/zcashkz/595/1510
+- Submitted commit: the commit that adds this line (see the submission form)
